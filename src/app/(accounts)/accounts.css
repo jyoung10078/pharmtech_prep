@@ -1,0 +1,33 @@
+.account {
+  width: min(1050px,90%);
+  margin: 4vh auto 70px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 8%;
+}
+.account aside {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(150deg,#e9f3ff,#b1cdfd 55%,#dbcef9);
+  border-radius: 24px;
+  min-height: 560px;
+}
+.account aside svg { width: 88%; }
+.account section, .account form, .account label { display: flex; flex-direction: column; gap: 18px; }
+.account section { max-width: 400px; width: 100%; justify-self: center; }
+.account label { font-size: 14px; font-weight: 500; gap: 7px; }
+.account input, .account select { width: 100%; border: 1px solid #ccc; border-radius: 12px; padding: 12px; font-size: 16px; font-weight: 400; }
+.account p { color: #555; overflow-wrap: anywhere; }
+.account button, .account .accountLink { text-align: center; background: #171717; color: white; font-size: 15px; padding: 13px 20px; border-radius: 40px; }
+.account button:hover { background: #383838; }
+.account a:not(.accountLink) { font-size: 15px; text-decoration: underline; text-underline-offset: 4px; color: #191919; }
+.account summary { cursor: pointer; color: #a33620; }
+.account .danger { background: #a33620; }
+.account details form, .setup form { margin-top: 14px; }
+.account .setup, .account [role=status] { padding: 18px; background: #f1f5fa; border-radius: 16px; }
+.account .setup p { margin-bottom: 12px; }
+@media (max-width: 760px) {
+  .account { grid-template-columns: 1fr; gap: 28px; max-width: 400px; }
+  .account aside { display: none; }
+}

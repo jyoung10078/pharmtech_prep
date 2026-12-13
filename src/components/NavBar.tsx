@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-export default function NavBar() {
+export default function NavBar({children}: {children: React.ReactNode}) {
   const path = usePathname();
   return (
     <nav className="shell mast">
@@ -13,11 +13,14 @@ export default function NavBar() {
         </svg>
         Study Buddy
       </Link>
-      {path === "/study" ? <span>PTCB exam prep</span> : (
+      <div className="flex gap-3 sm:gap-6 items-center">
+      {path !== "/study" && (
         <Link href="/study" className="back">
           {path === "/" ? "Study library →" : "← Study library"}
         </Link>
       )}
+        {children}
+      </div>
     </nav>
   );
 }

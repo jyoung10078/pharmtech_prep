@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import AccountLink from "@/components/AccountLink";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -25,7 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NavBar />
+        <NavBar><Suspense fallback={null}><AccountLink /></Suspense></NavBar>
         {children}
       </body>
     </html>
