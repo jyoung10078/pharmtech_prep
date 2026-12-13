@@ -8,7 +8,9 @@ Run `npx vercel whoami` and confirm the intended team and plan. Create or link t
 
 ## Account-enabled beta
 
-Use a stable protected preview alias. Configure the preview environment with SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, SITE_URL (exact HTTPS origin without trailing slash), and GOOGLE_SIGN_IN=false. The app checks the request origin against SITE_URL. Apply the four migrations in chronological order to a dedicated hosted test database, following the [Supabase runbook](../../../supabase/README.md). Confirm pg_cron is available, configure SMTP, and test both callback URLs. Redeploy after changing variables. Use the stable alias for all account tests.
+The first production deployment contains only an empty 404 response with domain assignment skipped. Keep application deployments on Preview. The current [protected preview](https://study-buddy-pharmtech-ax6gd3rtk-jyoung10078s-projects.vercel.app) uses the generated Vercel URL. The app derives the HTTPS origin from VERCEL_URL in preview unless SITE_URL is explicitly configured. Preview variables include SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and GOOGLE_SIGN_IN=false. Never upload admin or database credentials.
+
+After each new preview, update the hosted Supabase site URL and both allowed callbacks (/auth/callback and /auth/callback?reset=1) to the exact preview origin before testing email links. Preserve the local config for localhost. Apply pending migrations to the beta project and follow the [Supabase runbook](../../../supabase/README.md). Verify delivery through custom SMTP before inviting external students.
 
 ## Recovery
 
