@@ -90,3 +90,9 @@ label:has(input:checked) { background: #f1f5fa; border-color: #222; }
 @media(prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+.accountLink { display: inline-block; background: #171717; color: white; padding: 10px 18px; border-radius: 32px; font-size: 14px; font-weight: 500; }
+.accountLink:hover { background: #414141; }
+@media (max-width: 480px) {
+  .mast { flex-wrap: wrap; min-height: 74px; height: auto; padding: 10px 0; gap: 8px; }
+  .mast .accountLink { font-size: 12px; padding: 8px 12px; }
+}

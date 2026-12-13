@@ -1,0 +1,105 @@
+import { createClient } from "@supabase/supabase-js";
+import { NextRequest, NextResponse } from "next/server";
+import {
+  configured,
+  cookieOptions,
+  key,
+  site,
+  url,
+} from "@/lib/account-config";
+import { channels, pages, screens } from "@/lib/traffic";
+
+const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+const lifetime = 90 * 86400;
+
+export async function POST(request: NextRequest) {
+  const fail = (status: number) => new Response(null, { status });
+  if (
+    !configured ||
+    request.headers.get("origin") !== site ||
+    request.headers.get("content-type") !== "application/json"
+  )
+    return fail(403);
+  const body = await request.json().catch(() => null);
+  if (!body || typeof body !== "object") return fail(400);
+
+  // Do not forward an account session to the analytics database client.
+  const db = createClient(url!, key!, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+  const visitor = request.cookies.get("traffic-id")?.value;
+  const result = new NextResponse(null, {
+    status: 204,
+    headers: { "Cache-Control": "no-store" },
+  });
+  function cookie(name: string, value: string, maxAge: number) {
+    result.cookies.set(name, value, {
+      ...cookieOptions,
+      httpOnly: name !== "traffic-choice",
+      path: "/",
+      maxAge,
+    });
+  }
+
+  if (body.action === "decline") {
+    if (visitor && uuid.test(visitor)) {
+      const { error } = await db.rpc("forget_browser", { browser_id: visitor });
+      if (error) return fail(503);
+    }
+    cookie("traffic-id", "", 0);
+    cookie("traffic-visit", "", 0);
+    cookie("traffic-choice", "no", lifetime);
+    return result;
+  }
+  if (
+    request.headers.get("sec-gpc") === "1" ||
+    request.headers.get("dnt") === "1"
+  )
+    return fail(403);
+  if (body.action === "allow") {
+    cookie(
+      "traffic-id",
+      visitor && uuid.test(visitor) ? visitor : crypto.randomUUID(),
+      lifetime,
+    );
+    cookie("traffic-choice", "yes", lifetime);
+    return result;
+  }
+  if (
+    !visitor ||
+    !uuid.test(visitor) ||
+    request.cookies.get("traffic-choice")?.value !== "yes"
+  )
+    return fail(403);
+  const { id, page, source, screen, seconds, depth } = body;
+  if (
+    body.action !== "view" ||
+    typeof id !== "string" ||
+    !uuid.test(id) ||
+    !pages.includes(page) ||
+    !channels.includes(source) ||
+    !screens.includes(screen) ||
+    !Number.isInteger(seconds) ||
+    seconds < 0 ||
+    seconds > 86400 ||
+    !Number.isInteger(depth) ||
+    depth < 0 ||
+    depth > 100
+  )
+    return fail(400);
+  const current = request.cookies.get("traffic-visit")?.value;
+  const visit = current && uuid.test(current) ? current : crypto.randomUUID();
+  const { error } = await db.rpc("record_view", {
+    browser_id: visitor,
+    event_id: id,
+    visit_id: visit,
+    route: page,
+    channel: source,
+    viewport: screen,
+    seconds_visible: seconds,
+    depth,
+  });
+  if (error) return fail(503);
+  cookie("traffic-visit", visit, 1800);
+  return result;
+}
