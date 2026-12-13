@@ -1,0 +1,15 @@
+.env*
+**/.env*
+*.pem
+.kiro/
+.git/
+.next/
+.vercel/
+node_modules/
+supabase/
+coverage/
+tests/
+*.tsbuildinfo
+*.log
+AGENTS.md
+foundationprompt.txt
