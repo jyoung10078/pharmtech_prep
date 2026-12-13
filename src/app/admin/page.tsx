@@ -1,3 +1,4 @@
+import TrafficReport from "./TrafficReport";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/accounts";
@@ -7,6 +8,7 @@ async function Report() {
   const { db } = await requireUser();
   const { data, error } = await db.rpc("usage_report");
   if (error || !data) notFound();
+  const { data: traffic } = await db.rpc("traffic_report");
   const { usage, activated, returning } = data;
   const stats = [
     ["Accounts", usage.registered],
@@ -25,6 +27,8 @@ async function Report() {
   return (
     <main className="shell py-10 space-y-8">
       <h1>Study Buddy usage</h1>
+      <TrafficReport data={traffic} />
+      <h2 className="text-3xl tracking-tight">Account activity</h2>
       <p>
         Activity counts accounts with recorded responses. Return visits span at
         least seven days from first to last response.

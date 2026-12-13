@@ -37,3 +37,20 @@ insert into reporting.operators (id) values ('<verified-account-uuid>');
 ```
 
 Revoke by deleting only that UUID from reporting.operators. Ordinary users cannot edit membership. The report measures account activity from saved responses. It does not track anonymous visitors, page views, or subscription payments.
+
+## Optional website analytics
+
+The analytics prompt is available when Supabase and SITE_URL are configured. SITE_URL must exactly match the browser origin. Use the footer preferences to change the choice or remove this browser's data before clearing its cookies. The browser identifier is independent of authentication. Deleting an account removes learning history but cannot identify separate traffic records.
+
+After opt-in, the app records approved route names, a broad referrer category, screen width bucket, server timestamp, random browser and visit identifiers, visible seconds and maximum scroll percentage. A unique page-view ID deduplicates updates. The client checks visibility and sends updates on navigation, tab hiding and at 30-second intervals while visible. The visit cookie renews for 30 minutes per update. Visible time is capped at one day per view. No referrer URLs, query strings, IP addresses, account IDs, form values or raw user agents are stored in the analytics table. Infrastructure request logs are separate.
+
+The operator-only /admin report covers the past 30 days. App routes must also appear in the SQL constraint before they can be tracked. Changes to the route list require updating both. Browser counts are estimates, and opt-outs, tracking blockers, shared devices, and client-submitted data affect the totals. Treat the figures as directional. Configure request limits on the public analytics endpoints before a public launch.
+
+The migration requires pg_cron. Check the studybuddy-expire-traffic job in the target database after deployment. It runs daily at 03:17 database cron time and deletes records older than 90 days. No hosted changes are made by local migration commands.
+
+Run the local tests with these commands.
+
+```sh
+node --test tests/traffic.test.mjs
+docker exec -i supabase_db_studybuddy_pharmtech psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/traffic.sql
+```

@@ -1,3 +1,5 @@
+import Traffic from "@/components/Traffic";
+import { configured } from "@/lib/account-config";
 import { Suspense } from "react";
 import AccountLink from "@/components/AccountLink";
 import type { Metadata } from "next";
@@ -27,8 +29,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <NavBar><Suspense fallback={null}><AccountLink /></Suspense></NavBar>
+        <NavBar>
+          <Suspense fallback={null}>
+            <AccountLink />
+          </Suspense>
+        </NavBar>
         {children}
+        {configured && (
+          <Suspense fallback={null}>
+            <Traffic />
+          </Suspense>
+        )}
       </body>
     </html>
   );
