@@ -1,3 +1,4 @@
+import Progress from "@/components/Progress";
 import Link from "next/link";
 import { Suspense } from "react";
 import { configured, google } from "@/lib/account-config";
@@ -68,7 +69,7 @@ async function Content({mode, searchParams}:Props & {mode:Mode}) {
         <Link href="/profile">Set up profile →</Link>
         <form action={skipSetup}><button>Skip for now</button></form>
       </div>}
-      {p.goal_minutes && <p>Daily goal · {p.goal_minutes} minutes</p>}
+      <Progress compact />
       {p.exam_date && <p>Exam date · {p.exam_date}</p>}
       <Link href="/study" className="accountLink">Start studying →</Link>
       <div className="flex gap-6"><Link href="/profile">Edit profile</Link><Link href="/settings">Settings</Link></div>

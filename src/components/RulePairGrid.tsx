@@ -12,6 +12,7 @@ interface RulePairGridProps {
   pair: LawRulePair;
   blankIndices: BlankIndex[];
   userAnswers: Record<string, string>;
+  prior: Record<string, boolean>;
   submitted: Record<string, boolean>;
   onAnswerChange: (key: string, value: string) => void;
   onSubmitCell: (key: string, correct: string) => void;
@@ -25,6 +26,7 @@ export default function RulePairGrid({
   pair,
   blankIndices,
   userAnswers,
+  prior,
   submitted,
   onAnswerChange,
   onSubmitCell,
@@ -60,7 +62,7 @@ export default function RulePairGrid({
                 const isSubmitted = submitted[key];
                 const userInput = userAnswers[key] ?? '';
                 const isCorrect =
-                  isSubmitted && normalize(userInput) === normalize(cell.value);
+                  prior[key] ?? (isSubmitted && normalize(userInput) === normalize(cell.value));
 
                 if (!isBlank) {
                   return (
@@ -90,7 +92,7 @@ export default function RulePairGrid({
                             <div className="flex items-start gap-2 text-red-600">
                               <span className="text-lg leading-none">✗</span>
                               <span className="text-sm line-through opacity-70">
-                                {userInput}
+                                {userInput || "Previously missed"}
                               </span>
                             </div>
                             <div className="text-sm text-slate-700">
@@ -104,7 +106,7 @@ export default function RulePairGrid({
                       <div className="flex flex-col gap-2">
                         <input
                           type="text"
-                          value={userInput}
+                          value={userInput || "Previously missed"}
                           onChange={(e) => onAnswerChange(key, e.target.value)}
                           onKeyDown={(e) => {
                             if (e.key === 'Enter') onSubmitCell(key, cell.value);

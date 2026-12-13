@@ -10,12 +10,14 @@
 
 ## Phase 4 — Persistence
 
-- [ ] Add migrations, ownership tests and idempotent writes for sessions, attempts and bookmarks (7, 8).
-- [ ] Instrument all five modes, verify grading categories and test optional guest import across registration (7).
+- [x] Add migrations, ownership tests and idempotent writes for sessions, attempts and bookmarks (7, 8).
+- [x] Instrument all five modes, verify grading categories and test optional guest import across registration (7).
 
 ## Phase 5 — Analytics
 
-- [ ] Build /progress and extend the dashboard. Test empty history, mixed grading methods, day boundaries and exam dates (8).
+- [x] Build /progress and extend the dashboard. Test empty history, mixed grading methods, day boundaries and exam dates (8).
+
+- [x] Restrict aggregate usage to reporting operators and test access in SQL (9).
 
 ## Phase 6 — Release
 
