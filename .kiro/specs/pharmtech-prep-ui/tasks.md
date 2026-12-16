@@ -1,4 +1,4 @@
-# Implementation Plan: Study Buddy UI
+# Implementation Plan: PharmTech Prep UI
 
 ## Overview
 
@@ -23,7 +23,7 @@ Only `[x]` indicates completion. Treat `[ ]`, `[-]` and `[~]` as outstanding for
 ### Wave 1 — Shared Layout and Data Types
 
 - [x] 2. Implement the shared layout shell and TypeScript data interfaces
-  - [x] 2.1 Create `src/components/NavBar.tsx` — renders the "Study Buddy" app name and a home link
+  - [x] 2.1 Create `src/components/NavBar.tsx` — renders the "PharmTech Prep" app name and a home link
     _Requirements: 1.4_
   - [x] 2.2 Update `src/app/layout.tsx` to import and render `NavBar` and apply a desktop-first body wrapper
     _Requirements: 1.4_

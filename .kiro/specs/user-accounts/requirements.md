@@ -1,4 +1,4 @@
-# Study Buddy accounts
+# PharmTech Prep accounts
 
 The original UI spec describes guest practice. This feature adds optional accounts. The landing page lives at / and the study library at /study. Account access never gates the five practice modes.
 

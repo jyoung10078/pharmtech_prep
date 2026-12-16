@@ -52,7 +52,7 @@
         "timestamp": 1796953968992
       }
     ],
-    "2.1 Create `src/components/NavBar.tsx` — renders the \"Study Buddy\" app name and a home link": [
+    "2.1 Create `src/components/NavBar.tsx` — renders the \"PharmTech Prep\" app name and a home link": [
       {
         "executionId": "782237a3-d6ef-462a-bd7a-32fdf22f27a3",
         "chatSessionId": "sess_77d14ab8-5a95-4868-bafc-fe310b7e1ea9",

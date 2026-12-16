@@ -1,7 +1,7 @@
 
 
 
-We are building an application called "Study Buddy" that will be specifically for 
+We are building an application called "PharmTech Prep" that will be specifically for
     helping future Pharmacy Technicians study for the Pharmacy Technicians 
     Certification Board (PTCB) exam. This exam is unique because it has several
     different question types, which are highlighted below with a potential manner

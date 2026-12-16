@@ -12,9 +12,13 @@ import {
 } from "react";
 import { catalog, parts, type Attempt, type Mode } from "@/lib/study";
 
-const guestKey = "studybuddy:guest-attempts";
+const guestKey = "pharmtech-prep:guest-attempts";
+const legacyGuestKey = "studybuddy:guest-attempts";
+
 function guestRows(): Attempt[] {
-  const rows = JSON.parse(sessionStorage.getItem(guestKey) || "[]");
+  const rows = JSON.parse(
+    sessionStorage.getItem(guestKey) ?? sessionStorage.getItem(legacyGuestKey) ?? "[]",
+  );
   return Array.isArray(rows) ? rows : [];
 }
 
@@ -49,6 +53,7 @@ export function GuestImport({ owner }: { owner: string }) {
   if (!count) return null;
   function clear() {
     sessionStorage.removeItem(guestKey);
+    sessionStorage.removeItem(legacyGuestKey);
     window.dispatchEvent(new Event("guest-change"));
   }
   async function save() {
@@ -154,11 +159,13 @@ export function usePractice() {
     setPending((n) => n + 1);
     try {
       if (owner) await send({ owner, rows });
-      else
+      else {
         sessionStorage.setItem(
           guestKey,
           JSON.stringify([...guestRows(), ...rows].slice(-100)),
         );
+        sessionStorage.removeItem(legacyGuestKey);
+      }
       setSaved(true);
     } catch {
       setFailed((old) => [...old, ...rows]);

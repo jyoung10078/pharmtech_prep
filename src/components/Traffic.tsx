@@ -150,7 +150,7 @@ export default function Traffic() {
             Optional site analytics
           </h2>
           <p>
-            Help improve Study Buddy by sharing page visits, navigation paths,
+            Help improve PharmTech Prep by sharing page visits, navigation paths,
             visible time, scroll depth, screen size category and traffic source.
             We use a random browser cookie for 90 days, separate from your study
             account.
