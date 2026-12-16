@@ -16,7 +16,7 @@ Run `npm run dev` and open http://localhost:3000/sign-up. Use a test email. Open
 Run the database checks from the repository root.
 
 ```sh
-docker exec -i supabase_db_studybuddy_pharmtech psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/accounts.sql
+docker exec -i supabase_db_pharmtech_prep psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/accounts.sql
 ```
 
 Use `npx supabase stop` to stop the local services. Never deploy the local credentials. For hosted accounts apply the migration, set the hosted API URL and publishable key, configure email confirmation, minimum password length 10, SMTP and a trusted HTTPS SITE_URL without a trailing slash. Allow /auth/callback and /auth/callback?reset=1 on that origin. Enable Google in Supabase with the provider credentials and register the Supabase callback URL with Google before setting GOOGLE_SIGN_IN=true. Never add the provider secret or database admin key to the web app.
@@ -27,7 +27,7 @@ After applying the local migrations, verify the time calculations and access con
 
 ```sh
 node --test tests/metrics.test.mjs
-docker exec -i supabase_db_studybuddy_pharmtech psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/progress.sql
+docker exec -i supabase_db_pharmtech_prep psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/progress.sql
 ```
 
 The /admin route shows aggregate study activity. Membership starts empty. A trusted database operator can grant access using the intended verified account UUID from Auth. Run the following in the target database after replacing the placeholder.
@@ -46,11 +46,11 @@ After opt-in, the app records approved route names, a broad referrer category, s
 
 The operator-only /admin report covers the past 30 days. App routes must also appear in the SQL constraint before they can be tracked. Changes to the route list require updating both. Browser counts are estimates, and opt-outs, tracking blockers, shared devices, and client-submitted data affect the totals. Treat the figures as directional. Configure request limits on the public analytics endpoints before a public launch.
 
-The migration requires pg_cron. Check the studybuddy-expire-traffic job in the target database after deployment. It runs daily at 03:17 database cron time and deletes records older than 90 days. No hosted changes are made by local migration commands.
+The migration requires pg_cron. Check the pharmtech-prep-expire-traffic job in the target database after deployment. It runs daily at 03:17 database cron time and deletes records older than 90 days. No hosted changes are made by local migration commands.
 
 Run the local tests with these commands.
 
 ```sh
 node --test tests/traffic.test.mjs
-docker exec -i supabase_db_studybuddy_pharmtech psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/traffic.sql
+docker exec -i supabase_db_pharmtech_prep psql -U postgres -v ON_ERROR_STOP=1 < supabase/tests/traffic.sql
 ```

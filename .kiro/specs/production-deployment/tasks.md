@@ -13,7 +13,7 @@
 
 - [ ] Configure custom SMTP for external testers. Verify email confirmation and recovery from the protected preview.
 - [ ] Enable Google sign-in in Supabase and Vercel Preview. Test first sign-in, cancellation and returning users as described in the [account plan](../user-accounts/tasks.md).
-- [ ] Confirm the owner's verified Study Buddy account UUID and grant reporting access using the [operator runbook](../../../supabase/README.md). Verify the owner can open /admin and ordinary users cannot.
+- [ ] Confirm the owner's verified PharmTech Prep account UUID and grant reporting access using the [operator runbook](../../../supabase/README.md). Verify the owner can open /admin and ordinary users cannot.
 - [ ] Verify account lifecycle, permissions, progress, analytics consent and erasure on staging.
 - [ ] Review educational content against authoritative sources and resolve errors before inviting students.
 - [ ] Review privacy disclosures, consent, retention and deletion against the deployed behavior.

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Study Buddy is a Next.js 16.5.1 (App Router) application with React 19.3.1, TypeScript 5 and Tailwind CSS 4.3.3. All five study mechanics run entirely client-side against a local mock data module — no backend, no authentication. The application targets desktop browsers (≥1280 px wide) and uses a shared layout shell with a persistent top nav.
+PharmTech Prep is a Next.js 16.5.1 (App Router) application with React 19.3.1, TypeScript 5 and Tailwind CSS 4.3.3. All five study mechanics run entirely client-side against a local mock data module — no backend, no authentication. The application targets desktop browsers (≥1280 px wide) and uses a shared layout shell with a persistent top nav.
 
 The project structure reflects the repository. The following interaction contracts and verification plans describe the intended behavior. See [tasks.md](tasks.md) for remaining implementation work.
 
@@ -49,7 +49,7 @@ All pages under `/study/*` are client components (`'use client'`) because they m
 ## Project Structure
 
 ```
-studybuddy_pharmtech/
+pharmtech_prep/
 ├── src/
 │   ├── app/
 │   │   ├── layout.tsx              # RootLayout — persistent nav
@@ -92,7 +92,7 @@ studybuddy_pharmtech/
 
 ### NavBar
 
-Persistent header rendered by `RootLayout`. Displays the app name "Study Buddy" and links to the Dashboard.
+Persistent header rendered by `RootLayout`. Displays the app name "PharmTech Prep" and links to the Dashboard.
 
 ### MechanicCard
 

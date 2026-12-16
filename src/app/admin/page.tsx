@@ -26,7 +26,7 @@ async function Report() {
   ];
   return (
     <main className="shell py-10 space-y-8">
-      <h1>Study Buddy usage</h1>
+      <h1>PharmTech Prep usage</h1>
       <TrafficReport data={traffic} />
       <h2 className="text-3xl tracking-tight">Account activity</h2>
       <p>

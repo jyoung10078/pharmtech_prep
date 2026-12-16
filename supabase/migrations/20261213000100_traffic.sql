@@ -80,5 +80,5 @@ revoke all on function public.traffic_report from public,anon;
 grant execute on function public.traffic_report to authenticated;
 
 create extension if not exists pg_cron;
-select cron.schedule('studybuddy-expire-traffic','17 3 * * *',
+select cron.schedule('pharmtech-prep-expire-traffic','17 3 * * *',
   $job$delete from reporting.page_views where viewed_at < now()-interval '90 days'$job$);
