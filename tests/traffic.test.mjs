@@ -115,6 +115,26 @@ test("anonymous reports are revoked and authenticated reports require an operato
   );
 });
 
+import {
+  followRecommendation,
+  recommendedStart,
+} from "../src/lib/traffic-client.ts";
+test("refusing analytics blocks plan interest and recommended starts", async (t) => {
+  Object.defineProperty(globalThis, "document", {
+    value: { cookie: "traffic-choice=no" },
+    configurable: true,
+  });
+  t.after(() => delete globalThis.document);
+  const request = t.mock.method(globalThis, "fetch", async () => ({
+    ok: true,
+  }));
+  track({ action: "plan", stage: "interest", id: crypto.randomUUID() });
+  followRecommendation("sig", crypto.randomUUID());
+  recommendedStart("sig");
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(request.mock.calls.length, 0);
+});
+
 import { landingSource, newView, resumeView } from "../src/lib/traffic.ts";
 
 test("late consent after internal navigation cannot credit math as a search landing", () => {
