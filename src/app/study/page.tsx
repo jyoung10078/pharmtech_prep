@@ -1,5 +1,12 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import MechanicCard from "@/components/MechanicCard";
+
+export const metadata = pageMetadata(
+  "/study",
+  "PTCE Study Tools and Quizzes",
+  "Choose a study mode and practice pharmacy math, drug names, SIG codes, federal law or patient safety at your own pace.",
+);
 
 const modes = [
   ["math", "Pharmacy math", "Work through dose calculations step by step."],
