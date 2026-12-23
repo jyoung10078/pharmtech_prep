@@ -1,6 +1,7 @@
 import { WebsiteSchema } from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
+import { published, testPath } from "@/data/mixed-test";
 import { pharmacologyData } from "@/data/pharmacology";
 import styles from "./landing.module.css";
 
@@ -75,6 +76,7 @@ export default function LandingPage() {
         <p>New here? Start with pharmacology flashcards to learn drug names or try the SIG decoder to practice reading prescriptions.</p>
         <ModeExplorer />
       </section>
+      {published && <p className="shell py-6"><Link className="underline" href={testPath}>Take a free 10-question PTCB practice test</Link></p>}
     </main>
   );
 }
