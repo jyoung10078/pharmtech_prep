@@ -1,3 +1,4 @@
+import { StudyBreadcrumbs } from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import MechanicCard from "@/components/MechanicCard";
@@ -18,6 +19,7 @@ const modes = [
 export default function DashboardPage() {
   return (
     <main className="shell library">
+      <StudyBreadcrumbs />
       <Link href="/study/pharmacology" className="feature">
         <svg viewBox="0 0 800 400" preserveAspectRatio="none" aria-hidden>
           {Array.from({length: 145}, (_, i) => {

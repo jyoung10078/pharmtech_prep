@@ -1,10 +1,12 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import { useState } from "react";
 import { mathTemplates as source } from "@/data/math";
 import StepSolution from "@/components/StepSolution";
+import { selectTemplates } from "@/lib/math-practice";
 import { MathStep } from "@/data/types";
 
 interface ActiveProblem {
@@ -16,16 +18,19 @@ interface ActiveProblem {
   steps: MathStep[];
 }
 
-export default function MathPage() {
+export default function MathPage({ templateId }: { templateId?: string }) {
   const study = usePractice();
-  const mathTemplates = study.ordered(source);
+  const mathTemplates = selectTemplates(study.ordered(source), templateId);
   const [problem, setProblem] = useState<ActiveProblem | null>(null);
   const [userAnswer, setUserAnswer] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [showSolution, setShowSolution] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
 
+  const run = usePracticeRun("math", false);
+
   function handleGenerate() {
+    run.start();
     study.restart();
     const template =
       !problem && study.target >= 0
@@ -45,6 +50,8 @@ export default function MathPage() {
     }
     setValidationError(null);
     if (!problem || submitted) return;
+    run.answer();
+    run.complete();
     study.record(
       problem.id,
       Math.abs(parseFloat(userAnswer) - problem.answer) <= problem.tolerance,
@@ -65,12 +72,14 @@ export default function MathPage() {
     );
   }
 
+  const Container = templateId ? "section" : "main";
+  const Heading = templateId ? "h2" : "h1";
   return (
-    <main className="min-h-screen bg-slate-50 py-10 px-4">
+    <Container className="min-h-screen bg-slate-50 py-10 px-4">
       <div className="max-w-2xl mx-auto">
-        <h1 className="text-3xl font-bold text-slate-900 mb-2">
-          Pharmacy Math
-        </h1>
+        <Heading className="text-3xl font-bold text-slate-900 mb-2">
+          {templateId ? "Practice this method" : "Pharmacy Math"}
+        </Heading>
         <p className="text-slate-500 mb-8">
           Practice randomized pharmacy calculations with step-by-step solutions.
         </p>
@@ -185,6 +194,6 @@ export default function MathPage() {
           </div>
         )}
       </div>
-    </main>
+    </Container>
   );
 }

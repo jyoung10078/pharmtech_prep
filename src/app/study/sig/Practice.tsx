@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import { useState } from "react";
@@ -20,6 +21,8 @@ export default function SigPage() {
   const isDone = currentIndex >= sigEntries.length;
   const entry = isDone ? null : sigEntries[currentIndex];
 
+  const run = usePracticeRun("sig", !isDone);
+
   // --- EMPTY STATE ---
   if (sigEntries.length === 0) {
     return (
@@ -38,6 +41,7 @@ export default function SigPage() {
   }
 
   function restart() {
+    run.start();
     study.restart();
     setCurrentIndex(0);
     setUserTranslation("");
@@ -159,6 +163,9 @@ export default function SigPage() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => {
+                      run.answer();
+                      if (currentIndex === sigEntries.length - 1)
+                        run.complete();
                       study.record(entry.id, true, "self");
                       setSelfGrade("correct");
                     }}
@@ -168,6 +175,9 @@ export default function SigPage() {
                   </button>
                   <button
                     onClick={() => {
+                      run.answer();
+                      if (currentIndex === sigEntries.length - 1)
+                        run.complete();
                       study.record(entry.id, false, "self");
                       setSelfGrade("incorrect");
                     }}
@@ -239,6 +249,8 @@ export default function SigPage() {
             </p>
             <button
               onClick={() => {
+                run.answer();
+                if (currentIndex === sigEntries.length - 1) run.complete();
                 study.record(entry.id, selectedField === correctFieldKey);
                 setRevealed(true);
               }}

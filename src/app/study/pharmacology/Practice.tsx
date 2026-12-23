@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import { useState } from "react";
@@ -43,6 +44,8 @@ export default function PharmacologyPage() {
   const cards = pharmacologyData;
   const total = cards.length;
   const card = cards[currentIndex];
+
+  const run = usePracticeRun("pharmacology", screen === "SESSION");
 
   // --- EMPTY STATE ---
   if (pharmacologyData.length === 0) {
@@ -93,6 +96,7 @@ export default function PharmacologyPage() {
           onClick={() => {
             setCurrentIndex(0);
             setFlipped(false);
+            run.start();
             study.restart();
             setScreen("SESSION");
           }}
@@ -189,6 +193,8 @@ export default function PharmacologyPage() {
   );
 
   const handleNext = (grade: boolean | null = null) => {
+    run.answer();
+    if (currentIndex === total - 1) run.complete();
     study.record(
       card.id,
       grade,

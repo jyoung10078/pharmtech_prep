@@ -72,3 +72,58 @@ export function score(rows: Recorded[], grading: "auto" | "self") {
         ")"
     : "—";
 }
+
+// Rows arrive newest first from the signed-in user's paginated progress query.
+export function studyPlan(
+  setting: string | undefined,
+  owner: string,
+  rows: (Recorded & { user_id?: string })[],
+) {
+  if (setting !== "enabled" || !owner) return null;
+  const buckets = new Map<Recorded["mode"], boolean[]>();
+  for (const row of rows) {
+    if (
+      row.user_id !== owner ||
+      row.grading === "review" ||
+      typeof row.correct !== "boolean"
+    )
+      continue;
+    const grades = buckets.get(row.mode) ?? [];
+    if (grades.length < 10) grades.push(row.correct);
+    buckets.set(row.mode, grades);
+  }
+  const candidates = [...buckets]
+    .filter(([, grades]) => grades.length >= 3)
+    .map(([mode, grades]) => ({
+      mode,
+      total: grades.length,
+      correct: grades.filter(Boolean).length,
+    }))
+    .sort(
+      (a, b) =>
+        a.correct / a.total - b.correct / b.total ||
+        b.total - a.total ||
+        a.mode.localeCompare(b.mode, "en"),
+    );
+  const topic = candidates[0];
+  if (!topic)
+    return {
+      mode: "math" as const,
+      reason:
+        "Try a short math problem while you build up three graded responses in a topic.",
+    };
+  const focus =
+    topic.correct / topic.total >= 0.8
+      ? "All topics with enough responses reached 80% or higher. Refresh the one with the lowest score."
+      : "Start with the topic with the lowest recent accuracy.";
+  return {
+    mode: topic.mode,
+    reason:
+      focus +
+      " You marked or answered " +
+      topic.correct +
+      " of the last " +
+      topic.total +
+      " graded responses correctly in this topic.",
+  };
+}
