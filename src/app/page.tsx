@@ -1,8 +1,15 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { pharmacologyData } from "@/data/pharmacology";
 import styles from "./landing.module.css";
 
 import { InteractiveHero, ModeExplorer } from "./LandingGraphics";
+
+export const metadata = pageMetadata(
+  "/",
+  "Free PTCB Exam Prep and Practice Questions",
+  "Prepare for the PTCE with free pharmacy technician practice. Try flashcards, calculations, prescription decoding, law questions and safety cases.",
+);
 
 function Landscape() {
   return (
