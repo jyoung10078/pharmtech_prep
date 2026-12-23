@@ -1,16 +1,17 @@
-import StudyIntroduction from "@/components/StudyIntroduction";
-import PracticeGate, { type Query } from "@/components/PracticeGate";
+import { pageMetadata } from "@/lib/site";
+import PracticeGate, { type Query } from "@/components/ModePracticeGate";
 import Practice from "./Practice";
+
+export const metadata = pageMetadata(
+  "/study/case-vignette",
+  "Pharmacy Technician Patient Safety Cases",
+  "Read pharmacy case vignettes, choose a response and review the reasoning behind patient safety decisions.",
+);
 
 export default function Page({ searchParams }: Query) {
   return (
-    <>
-      <StudyIntroduction mode="case-vignette" />
-      <div id="practice" tabIndex={-1}>
-        <PracticeGate mode="case-vignette" searchParams={searchParams}>
-          <Practice />
-        </PracticeGate>
-      </div>
-    </>
+    <PracticeGate mode="case-vignette" searchParams={searchParams}>
+      <Practice />
+    </PracticeGate>
   );
 }
