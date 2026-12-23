@@ -64,6 +64,8 @@ async function Report() {
   );
 }
 
+export const metadata = { robots: { index: false } };
+
 export default function AdminPage() {
   return (
     <Suspense fallback={null}>
