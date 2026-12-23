@@ -1,6 +1,6 @@
 // Review packet only. Never import these drafts from the application.
 import type { Flashcard, SigEntry, LawRulePair, CaseVignette } from "../../src/data/types";
-import type { ReviewRecord } from "../../src/lib/editorial";
+import { pending, type ReviewRecord } from "../../src/lib/editorial.ts";
 
 const labels = [
   ["pharm-013", "Januvia", "sitagliptin", "DPP-4 inhibitor", "2022/021995s050lbl"],
@@ -101,10 +101,6 @@ const cases: CaseVignette[] = [
 ];
 
 export const drafts = { pharmacology, sig, "federal-law": law, "case-vignette": cases };
-
-function pending(title: string, url: string, scope: string): ReviewRecord {
-  return { title, url, scope, author: null, reviewer: null, reviewedOn: null, status: "pending" };
-}
 
 export const evidence: Record<string, ReviewRecord> = {};
 for (const [id, brand, , , label] of labels) {

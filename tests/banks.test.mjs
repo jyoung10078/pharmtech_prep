@@ -64,6 +64,8 @@ function validate(banks, records, published) {
         required(item, "scenario");
         assert.ok(item.choices.length > 1);
         assert.equal(item.choices.filter(choice => choice.isCorrect).length, 1, "Invalid answer count");
+        const answers = new Set(item.choices.map(choice => choice.text.trim().toLowerCase()));
+        assert.equal(answers.size, item.choices.length, "Duplicate answer text");
         for (const choice of item.choices) {
           required(choice, "id", "text", "explanation");
           assert.equal(typeof choice.isCorrect, "boolean");
@@ -103,6 +105,10 @@ test("bad fixtures cannot pass validation", () => {
   assert.throws(() => check([{ ...first, id: "mixed-example" }]), /Reserved mixed-test ID/);
   assert.throws(() => check([first, first]), /Duplicate ID/);
   assert.throws(() => check([{ ...first, indication: " " }]), /Missing indication/);
+  const duplicate = structuredClone(drafts);
+  const choices = duplicate["case-vignette"][0].choices;
+  choices[1].text = " " + choices[0].text.toUpperCase();
+  assert.throws(() => validate(duplicate, evidence, false), /Duplicate answer text/);
   const invalid = structuredClone(drafts);
   invalid["case-vignette"][0].choices[0].isCorrect = true;
   assert.throws(() => validate(invalid, evidence, false), /Invalid answer count/);
