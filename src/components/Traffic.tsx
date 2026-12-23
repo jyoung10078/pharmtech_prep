@@ -6,7 +6,7 @@ import { pages, source } from "@/lib/traffic";
 
 import { choice, decideTraffic, track } from "@/lib/traffic-client";
 
-function subscribe(refresh: () => void) {
+export function subscribe(refresh: () => void) {
   window.addEventListener("traffic-change", refresh);
   window.addEventListener("focus", refresh);
   document.addEventListener("visibilitychange", refresh);
@@ -17,7 +17,7 @@ function subscribe(refresh: () => void) {
   };
 }
 
-export default function Traffic() {
+export default function Traffic({ pilot = false }: { pilot?: boolean }) {
   const page = usePathname();
   const consent = useSyncExternalStore(subscribe, choice, () => null);
   const [open, setOpen] = useState(false);
@@ -128,9 +128,11 @@ export default function Traffic() {
           <p>
             Help improve Study Buddy by sharing page visits, navigation paths,
             visible time, scroll depth, screen size category, traffic source and
-            practice milestones (start, first response and completion). We never
-            send answers to analytics. We use a random browser cookie for 90
-            days, separate from your study account.
+            practice milestones (start, first response and completion).{" "}
+            {pilot &&
+              "This includes optional study plan views, interest and starts."}{" "}
+            We never send answers to analytics. We use a random browser cookie
+            for 90 days, separate from your study account.
           </p>
           <p className="my-2">
             We remove records older than 90 days daily. Change your choice here

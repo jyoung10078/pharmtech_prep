@@ -72,6 +72,22 @@ export async function POST(request: NextRequest) {
     return fail(403);
   const current = request.cookies.get("traffic-visit")?.value;
   const visit = current && uuid.test(current) ? current : crypto.randomUUID();
+  if (body.action === "plan") {
+    if (process.env.STUDY_PLAN_PILOT !== "enabled") return fail(403);
+    if (
+      Object.keys(body).length !== 3 ||
+      typeof body.id !== "string" ||
+      !uuid.test(body.id) ||
+      !["impression", "interest", "started"].includes(body.stage)
+    )
+      return fail(400);
+    const { error } = await db.rpc("record_plan_event", {
+      browser_id: visitor,
+      preview_id: body.id,
+      milestone: body.stage,
+    });
+    return error ? fail(503) : result;
+  }
   if (body.action === "practice") {
     if (!validEvent(body)) return fail(400);
     const { error } = await db.rpc("record_practice", {

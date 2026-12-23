@@ -27,6 +27,7 @@ let pending = Promise.resolve();
 
 export async function decideTraffic(allow: boolean) {
   paused = true;
+  recommendation = null;
   await pending;
   const res = await send({ action: allow ? "allow" : "decline" });
   if (!res.ok || (allow && choice() !== "yes")) throw Error();
@@ -42,4 +43,18 @@ export function track(payload: object) {
       if (!paused && choice() === "yes") await send(payload);
     })
     .catch(() => {});
+}
+
+let recommendation: { mode: string; id: string; expires: number } | null = null;
+
+export function followRecommendation(mode: string, id: string) {
+  if (choice() === "yes")
+    recommendation = { mode, id, expires: Date.now() + 60000 };
+}
+
+export function recommendedStart(mode: string) {
+  const pending = recommendation;
+  recommendation = null;
+  if (pending && mode === pending.mode && pending.expires > Date.now())
+    track({ action: "plan", id: pending.id, stage: "started" });
 }
