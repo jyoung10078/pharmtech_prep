@@ -1,3 +1,4 @@
+import { brand, siteOrigin, socialDefaults } from "@/lib/site";
 import Traffic from "@/components/Traffic";
 import { configured } from "@/lib/account-config";
 import { Suspense } from "react";
@@ -19,7 +20,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Study Buddy",
+  metadataBase: new URL(siteOrigin),
+  ...socialDefaults,
+  title: { default: brand, template: `%s | ${brand}` },
   description: "PTCB exam preparation for Pharmacy Technicians",
 };
 

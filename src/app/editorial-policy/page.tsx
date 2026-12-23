@@ -1,4 +1,11 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/editorial-policy",
+  "Editorial policy",
+  "See how Study Buddy selects sources, reviews practice material and handles corrections.",
+);
 
 export default function Policy() {
   return (

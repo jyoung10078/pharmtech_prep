@@ -1,3 +1,11 @@
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/contact",
+  "Report a study error",
+  "Find out how to report an error in a Study Buddy exercise and what information to include.",
+);
+
 export default function Contact() {
   const address = process.env.EDITORIAL_EMAIL;
   return (
