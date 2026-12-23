@@ -5,6 +5,9 @@ import { publishedLessons } from "./published-lessons.ts";
 export const publicPaths: readonly string[] = [
   ...(published ? [testPath] : []),
   "/",
+  "/about",
+  "/editorial-policy",
+  "/contact",
   "/study",
   "/study/math",
   "/study/pharmacology",

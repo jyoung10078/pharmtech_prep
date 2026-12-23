@@ -3,6 +3,7 @@ import Traffic from "@/components/Traffic";
 import { configured } from "@/lib/account-config";
 import { Suspense } from "react";
 import AccountLink from "@/components/AccountLink";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -38,6 +39,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           </Suspense>
         </NavBar>
         {children}
+        <footer className="mt-auto flex justify-center gap-5 flex-wrap py-6 text-sm underline">
+          <Link href="/about">About</Link>
+          <Link href="/editorial-policy">Editorial policy</Link>
+          <Link href="/contact">Contact</Link>
+        </footer>
         {configured && (
           <Suspense fallback={null}>
             <Traffic pilot={process.env.STUDY_PLAN_PILOT === "enabled"} />
