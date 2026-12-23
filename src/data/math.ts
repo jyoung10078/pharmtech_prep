@@ -1,4 +1,4 @@
-import { MathProblemTemplate, MathStep } from './types';
+import type { MathProblemTemplate, MathStep } from './types';
 
 export const mathTemplates: MathProblemTemplate[] = [
   // 1. Dose by weight
