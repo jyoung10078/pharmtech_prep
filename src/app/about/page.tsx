@@ -1,4 +1,11 @@
 import Link from "next/link";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "/about",
+  "About the project",
+  "Learn who Study Buddy serves and how to check sources for PTCE practice exercises.",
+);
 
 export default function About() {
   return (
