@@ -1,11 +1,11 @@
 "use client";
 
-import { selectTemplates } from "@/lib/math-practice";
 import { usePractice } from "@/components/PracticeProvider";
 
 import { useState } from "react";
 import { mathTemplates as source } from "@/data/math";
 import StepSolution from "@/components/StepSolution";
+import { selectTemplates } from "@/lib/math-practice";
 import { MathStep } from "@/data/types";
 
 interface ActiveProblem {
