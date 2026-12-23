@@ -34,3 +34,35 @@ export function source(referrer: string, origin: string) {
   }
   return "external";
 }
+
+export const stages = ["start", "answer", "complete"] as const;
+type Stage = (typeof stages)[number];
+export const modes = [
+  "math",
+  "pharmacology",
+  "case-vignette",
+  "federal-law",
+  "sig",
+];
+export const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
+
+export function validEvent(body: Record<string, unknown>) {
+  return (
+    body.action === "practice" &&
+    Object.keys(body).length === 4 &&
+    typeof body.id === "string" &&
+    uuid.test(body.id) &&
+    typeof body.mode === "string" &&
+    modes.includes(body.mode) &&
+    stages.some((stage) => stage === body.stage)
+  );
+}
+
+export function createRun(emit: (stage: Stage) => void) {
+  let index = 0;
+  return (stage: Stage) => {
+    if (stages[index] !== stage) return;
+    index++;
+    emit(stage);
+  };
+}

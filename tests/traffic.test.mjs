@@ -28,3 +28,89 @@ test("traffic paths exclude account recovery, operations, and arbitrary values",
   }
   assert(pages.includes("/study/pharmacology"));
 });
+
+import { createRun, validEvent } from "../src/lib/traffic.ts";
+import { track, decideTraffic } from "../src/lib/traffic-client.ts";
+import { readFileSync } from "node:fs";
+
+test("milestones are ordered and idempotent across repeated answers", () => {
+  const sent = [];
+  const run = createRun((stage) => sent.push(stage));
+  for (const stage of [
+    "complete",
+    "start",
+    "start",
+    "answer",
+    "answer",
+    "complete",
+    "complete",
+  ])
+    run(stage);
+  assert.deepEqual(sent, ["start", "answer", "complete"]);
+});
+
+test("practice accepts only an anonymous run and enumerated dimensions", () => {
+  const event = {
+    action: "practice",
+    mode: "math",
+    stage: "start",
+    id: crypto.randomUUID(),
+  };
+  assert(validEvent(event));
+  for (const change of [
+    { id: "bad" },
+    { mode: "math?item=x" },
+    { mode: ["math"] },
+    { stage: "grade" },
+    { answer: 1 },
+    { owner: "x" },
+  ]) {
+    assert(!validEvent({ ...event, ...change }));
+  }
+});
+
+test("blocked consent and withdrawal suppress queued and future milestones", async (t) => {
+  const doc = { cookie: "traffic-choice=yes" };
+  Object.defineProperty(globalThis, "document", {
+    value: doc,
+    configurable: true,
+  });
+  t.after(() => {
+    delete globalThis.document;
+    delete navigator.doNotTrack;
+  });
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (_, init) => {
+    calls.push(JSON.parse(init.body));
+    doc.cookie = "traffic-choice=no";
+    return { ok: true };
+  });
+  navigator.doNotTrack = "1";
+  track({ action: "practice" });
+  await new Promise((resolve) => setImmediate(resolve));
+  delete navigator.doNotTrack;
+  track({ action: "practice" });
+  await decideTraffic(false);
+  track({ action: "practice" });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.deepEqual(calls, [{ action: "decline" }]);
+});
+
+test("anonymous reports are revoked and authenticated reports require an operator", () => {
+  const sql = readFileSync(
+    "supabase/migrations/20261223000100_practice_events.sql",
+    "utf8",
+  );
+  assert.match(
+    sql,
+    /revoke all on function public.search_practice_report from public,anon/,
+  );
+  assert.match(
+    sql,
+    /if not exists\(select from reporting.operators where id=auth.uid\(\)\) then return null/,
+  );
+  assert.match(
+    sql,
+    /delete from reporting.practice_events where visitor=browser_id/,
+  );
+});

@@ -4,17 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { pages, source } from "@/lib/traffic";
 
-function choice() {
-  if (
-    navigator.doNotTrack === "1" ||
-    ("globalPrivacyControl" in navigator && navigator.globalPrivacyControl)
-  )
-    return "blocked";
-  return (
-    document.cookie.match(/(?:^|; )traffic-choice=(yes|no)(?:;|$)/)?.[1] ??
-    "ask"
-  );
-}
+import { choice, decideTraffic, track } from "@/lib/traffic-client";
 
 function subscribe(refresh: () => void) {
   window.addEventListener("traffic-change", refresh);
@@ -27,16 +17,6 @@ function subscribe(refresh: () => void) {
   };
 }
 
-function send(payload: object) {
-  return fetch("/api/traffic", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-    keepalive: true,
-    referrerPolicy: "origin",
-  });
-}
-
 export default function Traffic() {
   const page = usePathname();
   const consent = useSyncExternalStore(subscribe, choice, () => null);
@@ -44,17 +24,13 @@ export default function Traffic() {
   const [dismissed, setDismissed] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  const paused = useRef(false);
   const previous = useRef<string | null>(null);
 
   async function decide(allow: boolean) {
-    paused.current = true;
     setBusy(true);
     try {
-      const res = await send({ action: allow ? "allow" : "decline" });
-      if (!res.ok || (allow && choice() !== "yes")) throw Error();
+      await decideTraffic(allow);
       setDismissed(true);
-      paused.current = false;
       setError(false);
       setOpen(false);
       window.dispatchEvent(new Event("traffic-change"));
@@ -85,12 +61,12 @@ export default function Traffic() {
         );
     }
     function save() {
-      if (started === null || paused.current || choice() !== "yes") return;
+      if (started === null || choice() !== "yes") return;
       const seconds = Math.min(
         86400,
         Math.floor((visible + performance.now() - started) / 1000),
       );
-      void send({
+      track({
         action: "view",
         id,
         page,
@@ -98,7 +74,7 @@ export default function Traffic() {
         screen,
         seconds,
         depth,
-      }).catch(() => {});
+      });
     }
     function show() {
       if (started !== null || document.hidden) return;
@@ -151,9 +127,10 @@ export default function Traffic() {
           </h2>
           <p>
             Help improve Study Buddy by sharing page visits, navigation paths,
-            visible time, scroll depth, screen size category and traffic source.
-            We use a random browser cookie for 90 days, separate from your study
-            account.
+            visible time, scroll depth, screen size category, traffic source and
+            practice milestones (start, first response and completion). We never
+            send answers to analytics. We use a random browser cookie for 90
+            days, separate from your study account.
           </p>
           <p className="my-2">
             We remove records older than 90 days daily. Change your choice here
