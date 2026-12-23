@@ -27,7 +27,8 @@ export function pageMetadata(path: string, title: string, description: string): 
   const canonical = new URL(path, siteOrigin).href;
   const social = { title: title + " | " + brand, description };
   return {
-    title,
+    // Root layout title templates only apply to nested segments.
+    title: path === "/" ? { absolute: social.title } : title,
     description,
     alternates: { canonical },
     openGraph: { ...socialDefaults.openGraph, ...social, url: canonical },
