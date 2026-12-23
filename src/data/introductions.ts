@@ -14,7 +14,7 @@ function pending(title: string, url: string, scope: string): ReviewRecord {
   return { title, url, scope, status: "pending", author: null, reviewer: null, reviewedOn: null };
 }
 
-const safety = pending(
+const safetyReview = () => pending(
   "ISMP List of Error-Prone Abbreviations, Symbols, and Dose Designations",
   "https://www.ismp.org/system/files/resources/2024-04/ISMP_ErrorProneAbbreviation_List.pdf",
   "2024 edition",
@@ -40,7 +40,7 @@ export const introductions: Record<Mode, Introduction> = {
     lead: "A SIG gives directions for use. When reading a frequency, look for abbreviations that could change the interval.",
     example: "Why avoid QOD? It means every other day, but a faint O can make it look like QD, meaning daily. Writing every other day spells out the interval.",
     related: "math", link: "Practice calculations with dosing intervals",
-    review: safety,
+    review: safetyReview(),
   },
   "federal-law": {
     heading: "Compare federal scheduling criteria",
@@ -54,6 +54,6 @@ export const introductions: Record<Mode, Introduction> = {
     lead: "In a patient safety case, identify what someone could misread and explain the consequence.",
     example: "Why flag 3.0 mg in a sample order? If someone misses the point, the amount looks like 30 mg, ten times as much. Writing 3 mg avoids the trailing zero.",
     related: "sig", link: "Spot errors in prescription directions",
-    review: safety,
+    review: safetyReview(),
   },
 };
