@@ -1,4 +1,4 @@
-import { SigEntry } from './types';
+import type { SigEntry } from './types';
 
 export const sigEntries: SigEntry[] = [
   // ── Decode variants ──────────────────────────────────────────────────────────

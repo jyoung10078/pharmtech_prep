@@ -1,8 +1,4 @@
-import type { ReviewRecord } from "../lib/editorial";
-
-function pending(title: string, url: string, scope: string): ReviewRecord {
-  return { title, url, scope, status: "pending", author: null, reviewer: null, reviewedOn: null };
-}
+import { pending, type ReviewRecord } from "../lib/editorial.ts";
 
 const abbreviations = pending(
   "ISMP List of Error-Prone Abbreviations, Symbols, and Dose Designations",

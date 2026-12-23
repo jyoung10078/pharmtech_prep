@@ -24,3 +24,7 @@ export function validRecord(record?: ReviewRecord) {
 export function isReviewed(record?: ReviewRecord) {
   return record?.status === "reviewed" && validRecord(record);
 }
+
+export function pending(title: string, url: string, scope: string): ReviewRecord {
+  return { title, url, scope, status: "pending", author: null, reviewer: null, reviewedOn: null };
+}
