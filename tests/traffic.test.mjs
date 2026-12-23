@@ -145,3 +145,11 @@ test("only known math lesson paths can be search landings", () => {
   }
   assert.ok(!pages.includes("/study/math/other"));
 });
+
+test("mixed traffic migration retains all tracked pages", () => {
+  const sql = readFileSync(
+    new URL("../supabase/migrations/20261223000300_mixed_traffic.sql", import.meta.url),
+    "utf8",
+  );
+  for (const page of pages) assert.ok(sql.includes("'" + page + "'"), page);
+});

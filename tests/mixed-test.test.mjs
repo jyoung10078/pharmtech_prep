@@ -57,14 +57,29 @@ test("answers do not redraw questions and repeated submits are ignored", () => {
   assert.deepEqual(retry.answers, []);
 });
 
-test(
-  "unreviewed test has no entry point or sitemap entry",
-  { skip: !process.env.MIXED_TEST_URL },
-  async () => {
-    const base = process.env.MIXED_TEST_URL;
-    const path = "/ptcb-practice-test";
-    assert.equal((await fetch(base + path)).status, 404);
-    for (const page of ["/", "/study", "/sitemap.xml"])
-      assert(!(await (await fetch(base + page)).text()).includes(path));
-  },
-);
+test("every topic needs two reviewed questions", () => {
+  const complete = bank.filter(q => !q.id.endsWith("3"));
+  assert.ok(ready(complete));
+  for (const topic of topics) {
+    assert.ok(!ready(complete.filter(q => q.id !== topic + "1")), topic);
+  }
+});
+
+for (const [base, visible] of [
+  [process.env.MIXED_TEST_URL, false],
+  [process.env.MIXED_FIXTURE_URL, true],
+]) {
+  test("mixed route, discovery links and sitemap " + (visible ? "available" : "hidden"),
+    { skip: !base }, async () => {
+      const path = "/ptcb-practice-test";
+      const route = await fetch(base + path);
+      assert.equal(route.status, visible ? 200 : 404);
+      assert.equal((await route.text()).includes("Start practice test"), visible);
+      for (const page of ["/", "/study", "/sitemap.xml"]) {
+        const response = await fetch(base + page);
+        assert.equal(response.status, 200, page);
+        const marker = page === "/sitemap.xml" ? path + "</loc>" : 'href="' + path + '"';
+        assert.equal((await response.text()).includes(marker), visible, page);
+      }
+    });
+}
