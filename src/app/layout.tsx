@@ -1,8 +1,8 @@
-import Link from "next/link";
 import Traffic from "@/components/Traffic";
 import { configured } from "@/lib/account-config";
 import { Suspense } from "react";
 import AccountLink from "@/components/AccountLink";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
