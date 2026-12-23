@@ -1,3 +1,4 @@
+import { WebsiteSchema } from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { pharmacologyData } from "@/data/pharmacology";
@@ -35,6 +36,7 @@ export default function LandingPage() {
   const sample = pharmacologyData[0];
   return (
     <main className="landing">
+      <WebsiteSchema />
       <InteractiveHero>
         <Landscape />
         <div className={styles.intro}>

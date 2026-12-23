@@ -8,3 +8,9 @@ export const publicPaths: readonly string[] = [
   "/study/federal-law",
   "/study/case-vignette",
 ];
+
+export function publicPath(path: string) {
+  const published = publicPaths.find(candidate => candidate === path);
+  if (!published) throw new Error("Missing public path for " + path);
+  return published;
+}
