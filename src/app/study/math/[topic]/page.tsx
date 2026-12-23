@@ -1,3 +1,4 @@
+import LessonCalculator from "@/components/LessonCalculator";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PracticeGate, { type Query } from "@/components/PracticeGate";
@@ -42,6 +43,7 @@ export default async function Page({ params, searchParams }: Params & Query) {
           <a href={review.url} className="underline">{review.title}</a> ({review.scope}).
           {" "}Written by {review.author}. Reviewed by {review.reviewer} on {review.reviewedOn}.
         </p>
+        <LessonCalculator key={lesson.id} topic={lesson.id} />
         <nav aria-label="Related lessons" className="flex flex-col gap-2 text-blue-800 underline">
           <Link href="/study/math">Mixed pharmacy math practice</Link>
           {publishedLessons.filter(item => item.id !== lesson.id).map(item => (
@@ -49,9 +51,11 @@ export default async function Page({ params, searchParams }: Params & Query) {
           ))}
         </nav>
       </article>
-      <PracticeGate mode="math" searchParams={searchParams}>
-        <Practice templateId={lesson.id} />
-      </PracticeGate>
+      <div id="practice" tabIndex={-1}>
+        <PracticeGate mode="math" searchParams={searchParams}>
+          <Practice templateId={lesson.id} />
+        </PracticeGate>
+      </div>
     </main>
   );
 }
