@@ -1,10 +1,10 @@
-import { caseVignettes } from "./case-vignettes";
-import { pharmacologyData } from "./pharmacology";
-import { lawRulePairs } from "./federal-law";
-import { sigEntries } from "./sig";
-import { mathTemplates } from "./math";
-import { isReviewed, type ReviewRecord } from "@/lib/editorial";
-import { ready, type Question } from "@/lib/mixed-test";
+import { caseVignettes } from "./case-vignettes.ts";
+import { pharmacologyData } from "./pharmacology.ts";
+import { lawRulePairs } from "./federal-law.ts";
+import { sigEntries } from "./sig.ts";
+import { mathTemplates } from "./math.ts";
+import { isReviewed, type ReviewRecord } from "../lib/editorial.ts";
+import { ready, type Question } from "../lib/mixed-test.ts";
 
 // Server-only selection. Review the complete adapted question and distractors.
 const approvals: Partial<Record<string, ReviewRecord>> = {};
@@ -52,7 +52,7 @@ const math = [
 ];
 const candidates: Question[] = [
   ...math.filter((q) => mathTemplates.some((t) => q.id === "mixed-" + t.id)),
-  ...cards.slice(0,cards.length===2?2:0).map((c, i) =>
+  ...(cards.length === 2 ? cards : []).map((c, i) =>
     pair(
       "pharmacology",
       c.id,
@@ -67,7 +67,7 @@ const candidates: Question[] = [
         ".",
     ),
   ),
-  ...sigs.slice(0,sigs.length===2?2:0).map((s, i) =>
+  ...(sigs.length === 2 ? sigs : []).map((s, i) =>
     pair(
       "sig",
       s.id,

@@ -1,7 +1,7 @@
-import { publishedLessons } from "./published-lessons";
+import { published, testPath } from "../data/mixed-test.ts";
+import { publishedLessons } from "./published-lessons.ts";
 
 // Only include published, indexable routes. Never derive these from request URLs.
-import { published, testPath } from "@/data/mixed-test";
 export const publicPaths: readonly string[] = [
   ...(published ? [testPath] : []),
   "/",

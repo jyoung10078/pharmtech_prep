@@ -36,7 +36,7 @@ export default function Test({ bank }: { bank: Question[] }) {
     return (
       <section className="space-y-5">
         <h2 ref={heading} tabIndex={-1}>
-          Your score · {grade(run)} out of 10
+          Your score · {grade(run)} out of {run.questions.length}
         </h2>
         {run.questions.map((q, i) => {
           const answer = run.answers[i];
@@ -78,13 +78,13 @@ export default function Test({ bank }: { bank: Question[] }) {
         const next = submit(run, question.id, choice);
         if (next === run) return;
         tracker.answer();
-        if (next.answers.length === 10) tracker.complete();
+        if (next.answers.length === next.questions.length) tracker.complete();
         setRun(next);
         focus();
       }}
     >
       <h2 ref={heading} tabIndex={-1}>
-        Question {index + 1} of 10
+        Question {index + 1} of {run.questions.length}
       </h2>
       <fieldset className="space-y-3">
         <legend className="font-semibold">{question.prompt}</legend>
@@ -95,7 +95,7 @@ export default function Test({ bank }: { bank: Question[] }) {
         ))}
       </fieldset>
       <button className={style} type="submit">
-        {index === 9 ? "See results" : "Next question"}
+        {index + 1 === run.questions.length ? "See results" : "Next question"}
       </button>
     </form>
   );
