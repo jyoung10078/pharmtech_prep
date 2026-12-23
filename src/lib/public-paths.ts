@@ -1,4 +1,4 @@
-import { publishedLessons } from "./published-lessons";
+import { publishedLessons } from "./published-lessons.ts";
 
 // Only include published, indexable routes. Never derive these from request URLs.
 export const publicPaths: readonly string[] = [
