@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 
 const configured = process.env.SITE_URL;
-if (!configured && process.env.VERCEL_ENV === "production") {
-  throw new Error("Set SITE_URL to the public HTTPS origin before deployment.");
-}
-const url = new URL(configured || "http://localhost:3000");
+// Use the repository's live public homepage on Vercel, including previews.
+// Keep this fallback separate from authentication and callback configuration.
+const fallback = process.env.VERCEL_ENV
+  ? "https://study-buddy-pharmtech.vercel.app"
+  : "http://localhost:3000";
+const url = new URL(configured || fallback);
 if (configured && (url.protocol !== "https:" || url.href !== url.origin + "/")) {
   throw new Error("SITE_URL must be an HTTPS origin without a path or credentials.");
 }
