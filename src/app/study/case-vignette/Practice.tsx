@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import React, { useState } from "react";
@@ -18,10 +19,14 @@ export default function CaseVignettePage() {
   const total = caseVignettes.length;
   const isComplete = currentIndex >= total;
 
+  const run = usePracticeRun("case-vignette", !isComplete);
+
   function handleSelect(id: string) {
     const vignette = caseVignettes[currentIndex];
     const chosen = vignette?.choices.find((c) => c.id === id);
     if (!chosen || selectedId !== null) return;
+    run.answer();
+    if (currentIndex === total - 1) run.complete();
     study.record(vignette.id, chosen.isCorrect);
     if (chosen.isCorrect) {
       setScore((s) => s + 1);
@@ -35,6 +40,7 @@ export default function CaseVignettePage() {
   }
 
   function handleRestart() {
+    run.start();
     study.restart();
     setCurrentIndex(0);
     setSelectedId(null);
