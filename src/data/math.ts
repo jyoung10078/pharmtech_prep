@@ -1,3 +1,4 @@
+import { daysSupply, hourlyRate, micrograms } from "../lib/calculations.ts";
 import type { MathProblemTemplate, MathStep } from './types';
 
 export const mathTemplates: MathProblemTemplate[] = [
@@ -47,7 +48,7 @@ export const mathTemplates: MathProblemTemplate[] = [
     generateProblem() {
       const volume = Math.floor(Math.random() * 900 + 100); // 100–1000 mL
       const hours = Math.floor(Math.random() * 7 + 1);      // 1–8 hr
-      const answer = +(volume / hours).toFixed(1);
+      const answer = hourlyRate(volume, hours);
       return {
         statement: `Infuse ${volume} mL over ${hours} hour${hours === 1 ? '' : 's'}. What is the IV flow rate in mL/hr?`,
         answer,
@@ -109,7 +110,7 @@ export const mathTemplates: MathProblemTemplate[] = [
       const tabsPerDose = Math.floor(Math.random() * 2 + 1); // 1–2 tabs
       const dosesPerDay = [1, 2, 3, 4][Math.floor(Math.random() * 4)];
       const totalQty = Math.floor(Math.random() * 7 + 3) * tabsPerDose * dosesPerDay; // whole days
-      const answer = Math.floor(totalQty / (tabsPerDose * dosesPerDay));
+      const answer = daysSupply(totalQty, tabsPerDose, dosesPerDay);
       const sigLabel = ['QD', 'BID', 'TID', 'QID'][dosesPerDay - 1];
       return {
         statement: `Dispensed: ${totalQty} tablets. Directions: Take ${tabsPerDose} tablet${tabsPerDose > 1 ? 's' : ''} ${sigLabel}. How many days supply?`,
@@ -172,7 +173,7 @@ export const mathTemplates: MathProblemTemplate[] = [
     id: 'mg-to-mcg',
     generateProblem() {
       const mg = +(Math.random() * 9.9 + 0.1).toFixed(2); // 0.1–10 mg
-      const answer = +(mg * 1000).toFixed(1);
+      const answer = micrograms(mg);
       return {
         statement: `Convert ${mg} mg to micrograms (mcg).`,
         answer,
