@@ -7,7 +7,7 @@ import {
   site,
   url,
 } from "@/lib/account-config";
-import { channels, pages, screens, uuid, validEvent } from "@/lib/traffic";
+import { channels, pages, screens, uuid, validEvent, visitSeconds } from "@/lib/traffic";
 
 const lifetime = 90 * 86400;
 
@@ -98,7 +98,7 @@ export async function POST(request: NextRequest) {
       milestone: body.stage,
     });
     if (error) return fail(503);
-    cookie("traffic-visit", visit, 1800);
+    cookie("traffic-visit", visit, visitSeconds);
     return result;
   }
   const { id, page, source, screen, seconds, depth } = body;
@@ -128,6 +128,6 @@ export async function POST(request: NextRequest) {
     depth,
   });
   if (error) return fail(503);
-  cookie("traffic-visit", visit, 1800);
+  cookie("traffic-visit", visit, visitSeconds);
   return result;
 }

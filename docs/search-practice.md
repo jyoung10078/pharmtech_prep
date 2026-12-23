@@ -1,6 +1,6 @@
 # Search and practice
 
-Apply the practice_events migration after the traffic migration before deploying the client. Keep the same analytics consent, anonymous browser cookie, 30-minute inactivity window and daily 90-day expiry. Withdrawal removes both sets of records. Browser privacy signals block collection. Never join these events to account activity. These are directional client signals, which can be lost or spoofed.
+Apply the traffic, practice_events and unknown_source migrations in order before deploying the client. A first observation on a different route from the document landing, missing navigation timing or a return after 30 minutes without a checkpoint gets unknown attribution. Keep the same analytics consent, anonymous browser cookie, 30-minute inactivity window and daily 90-day expiry. Withdrawal removes both sets of records. Browser privacy signals block collection. Never join these events to account activity. These are directional client signals, which can be lost or spoofed.
 
 ## Milestones
 

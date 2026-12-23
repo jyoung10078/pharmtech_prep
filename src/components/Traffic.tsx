@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { pages, source } from "@/lib/traffic";
+import { pages, landingSource, newView, resumeView } from "@/lib/traffic";
 
 import { choice, decideTraffic, track } from "@/lib/traffic-client";
 
@@ -45,35 +45,46 @@ export default function Traffic({ pilot = false }: { pilot?: boolean }) {
     if (consent !== "yes" || !pages.includes(page)) return;
     const channel = previous.current
       ? "internal"
-      : source(document.referrer, location.origin);
-    const id = crypto.randomUUID();
+      : landingSource(
+          page,
+          performance.getEntriesByType("navigation")[0]?.name,
+          document.referrer,
+          location.origin,
+        );
+    let view = newView(channel);
     const screen =
       innerWidth < 640 ? "small" : innerWidth < 1024 ? "medium" : "large";
     let started: number | null = null;
-    let visible = 0;
-    let depth = 0;
     function measure() {
       const distance = document.documentElement.scrollHeight - innerHeight;
       if (distance > 0)
-        depth = Math.max(
-          depth,
+        view.depth = Math.max(
+          view.depth,
           Math.min(100, Math.round((scrollY * 100) / distance)),
         );
     }
     function save() {
       if (started === null || choice() !== "yes") return;
+      const now = Date.now();
+      const resumed = resumeView(view, now);
+      if (resumed !== view) {
+        view = resumed;
+        started = performance.now();
+        measure();
+      }
+      view.lastSave = now;
       const seconds = Math.min(
         86400,
-        Math.floor((visible + performance.now() - started) / 1000),
+        Math.floor((view.visible + performance.now() - started) / 1000),
       );
       track({
         action: "view",
-        id,
+        id: view.id,
         page,
-        source: channel,
+        source: view.channel,
         screen,
         seconds,
-        depth,
+        depth: view.depth,
       });
     }
     function show() {
@@ -86,7 +97,7 @@ export default function Traffic({ pilot = false }: { pilot?: boolean }) {
     function hide() {
       if (started === null) return;
       save();
-      visible += performance.now() - started;
+      view.visible += performance.now() - started;
       started = null;
     }
     function visibility() {

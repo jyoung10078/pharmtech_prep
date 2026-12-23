@@ -1,6 +1,6 @@
 # Optional premium study plan pilot
 
-Apply the traffic and practice migrations before the plan migration. Leave STUDY_PLAN_PILOT unset until the owner approves the experiment and analytics disclosure. Set it to enabled on the server and redeploy for 28 days. Record the UTC launch date. Unset and redeploy to stop or roll back immediately. Keep deletion and retention running.
+Apply the traffic, practice_events and unknown_source migrations before the plan migration. Leave STUDY_PLAN_PILOT unset until the owner approves the experiment and analytics disclosure. Before rollout, verify in staging with a signed-in test account that both progress surfaces recommend the same topic and withdrawal erases analytics and stops tracking without disabling practice. Set it to enabled on the server and redeploy for 28 days. Record the UTC launch date. Unset and redeploy to stop or roll back immediately. Keep deletion and retention running.
 
 Both progress surfaces use the same authenticated rows ordered newest first. Count the most recent ten automatically graded or self-rated responses per topic. Exclude ungraded review. Require three responses and favor lowest proportion correct, then larger sample, then alphabetical mode ID. Offer math as a starter when no topic qualifies. This ranks study activity only.
 
