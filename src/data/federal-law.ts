@@ -1,4 +1,4 @@
-import { LawRulePair, LawRuleCell } from './types';
+import type { LawRulePair } from './types';
 
 export const lawRulePairs: LawRulePair[] = [
   {

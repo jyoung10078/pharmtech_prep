@@ -1,4 +1,4 @@
-import { CaseVignette, AnswerChoice } from './types';
+import type { CaseVignette } from './types';
 
 export const caseVignettes: CaseVignette[] = [
   {

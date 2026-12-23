@@ -1,0 +1,68 @@
+{
+  "pharmacology": [
+    "pharm-001",
+    "pharm-002",
+    "pharm-003",
+    "pharm-004",
+    "pharm-005",
+    "pharm-006",
+    "pharm-007",
+    "pharm-008",
+    "pharm-009",
+    "pharm-010",
+    "pharm-011",
+    "pharm-012"
+  ],
+  "case-vignette": [
+    "cv-001",
+    "cv-002",
+    "cv-003",
+    "cv-004",
+    "cv-005",
+    "cv-006",
+    "cv-007",
+    "cv-008",
+    "cv-009",
+    "cv-010"
+  ],
+  "federal-law": [
+    "cii-vs-ciii-dispensing",
+    "dea-form-222-vs-106",
+    "rx-expiration-cii-vs-noncontrolled",
+    "orange-book-a-vs-b",
+    "hipaa-phi-vs-non-phi",
+    "durham-humphrey-rx-vs-otc",
+    "ciii-civ-vs-cv-refill-rules",
+    "pppa-exempt-vs-required",
+    "dea-schedule-i-vs-ii",
+    "nti-brand-vs-generic",
+    "cmea-pse-limits",
+    "controlled-vs-noncontrolled-rx-elements"
+  ],
+  "sig": [
+    "sig-001",
+    "sig-002",
+    "sig-003",
+    "sig-004",
+    "sig-005",
+    "sig-006",
+    "sig-007",
+    "sig-008",
+    "sig-009",
+    "sig-010",
+    "sig-011",
+    "sig-012"
+  ],
+  "math": [
+    "dose-by-weight",
+    "volume-to-administer",
+    "iv-flow-rate-ml-hr",
+    "iv-drop-rate-gtt-min",
+    "percent-concentration",
+    "days-supply",
+    "clarks-rule",
+    "reconstitution",
+    "mg-to-mcg",
+    "percentage-error"
+  ]
+}
