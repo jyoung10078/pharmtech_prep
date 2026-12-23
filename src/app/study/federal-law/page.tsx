@@ -1,4 +1,3 @@
-import { StudyBreadcrumbs } from "@/components/StructuredData";
 import { pageMetadata } from "@/lib/site";
 import PracticeGate, { type Query } from "@/components/PracticeGate";
 import Practice from "./Practice";
@@ -11,11 +10,8 @@ export const metadata = pageMetadata(
 
 export default function Page({ searchParams }: Query) {
   return (
-    <>
-      <StudyBreadcrumbs mode="federal-law" />
-      <PracticeGate mode="federal-law" searchParams={searchParams}>
-        <Practice />
-      </PracticeGate>
-    </>
+    <PracticeGate mode="federal-law" searchParams={searchParams}>
+      <Practice />
+    </PracticeGate>
   );
 }
