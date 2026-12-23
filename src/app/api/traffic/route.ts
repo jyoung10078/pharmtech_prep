@@ -7,9 +7,8 @@ import {
   site,
   url,
 } from "@/lib/account-config";
-import { channels, pages, screens } from "@/lib/traffic";
+import { channels, pages, screens, uuid, validEvent, visitSeconds } from "@/lib/traffic";
 
-const uuid = /^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i;
 const lifetime = 90 * 86400;
 
 export async function POST(request: NextRequest) {
@@ -71,6 +70,21 @@ export async function POST(request: NextRequest) {
     request.cookies.get("traffic-choice")?.value !== "yes"
   )
     return fail(403);
+  const current = request.cookies.get("traffic-visit")?.value;
+  const visit = current && uuid.test(current) ? current : crypto.randomUUID();
+  if (body.action === "practice") {
+    if (!validEvent(body)) return fail(400);
+    const { error } = await db.rpc("record_practice", {
+      browser_id: visitor,
+      visit_id: visit,
+      run_id: body.id,
+      subject: body.mode,
+      milestone: body.stage,
+    });
+    if (error) return fail(503);
+    cookie("traffic-visit", visit, visitSeconds);
+    return result;
+  }
   const { id, page, source, screen, seconds, depth } = body;
   if (
     body.action !== "view" ||
@@ -87,8 +101,6 @@ export async function POST(request: NextRequest) {
     depth > 100
   )
     return fail(400);
-  const current = request.cookies.get("traffic-visit")?.value;
-  const visit = current && uuid.test(current) ? current : crypto.randomUUID();
   const { error } = await db.rpc("record_view", {
     browser_id: visitor,
     event_id: id,
@@ -100,6 +112,6 @@ export async function POST(request: NextRequest) {
     depth,
   });
   if (error) return fail(503);
-  cookie("traffic-visit", visit, 1800);
+  cookie("traffic-visit", visit, visitSeconds);
   return result;
 }
