@@ -1,5 +1,6 @@
 export const pages = [
   "/",
+  "/ptcb-practice-test",
   "/study",
   "/study/math",
   "/study/sig",
@@ -38,6 +39,7 @@ export function source(referrer: string, origin: string) {
 export const stages = ["start", "answer", "complete"] as const;
 type Stage = (typeof stages)[number];
 export const modes = [
+  "mixed",
   "math",
   "pharmacology",
   "case-vignette",

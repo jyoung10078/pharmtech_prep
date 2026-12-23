@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
+import { published, testPath } from "@/data/mixed-test";
 import MechanicCard from "@/components/MechanicCard";
 
 export const metadata = pageMetadata(
@@ -38,6 +39,7 @@ export default function DashboardPage() {
           <MechanicCard key={slug} slug={slug} title={title} description={description} />
         ))}
       </section>
+      {published && <p className="shell py-6"><Link className="underline" href={testPath}>Take a free 10-question PTCB practice test</Link></p>}
     </main>
   );
 }

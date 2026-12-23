@@ -4,7 +4,7 @@ import { createRun } from "@/lib/traffic";
 import { track } from "@/lib/traffic-client";
 import type { Mode } from "@/lib/study";
 
-export function usePracticeRun(mode: Mode, active = false) {
+export function usePracticeRun(mode: Mode | "mixed", active = false) {
   const run = useRef<ReturnType<typeof createRun> | null>(null);
   const start = useCallback(() => {
     const id = crypto.randomUUID();
