@@ -3,6 +3,9 @@ export const pages = [
   "/ptcb-practice-test",
   "/study",
   "/study/math",
+  "/study/math/days-supply",
+  "/study/math/mg-to-mcg",
+  "/study/math/iv-flow-rate",
   "/study/sig",
   "/study/federal-law",
   "/study/case-vignette",
@@ -14,7 +17,7 @@ export const pages = [
   "/settings",
   "/progress",
 ];
-export const channels = ["direct", "internal", "search", "social", "external"];
+export const channels = ["direct", "internal", "search", "social", "external", "unknown"];
 export const screens = ["small", "medium", "large"];
 
 export function source(referrer: string, origin: string) {
@@ -67,4 +70,26 @@ export function createRun(emit: (stage: Stage) => void) {
     index++;
     emit(stage);
   };
+}
+
+export const visitSeconds = 30 * 60;
+
+// Only consult navigation timing once consent has been granted.
+export function landingSource(page: string, navigation: string | undefined, referrer: string, origin: string) {
+  if (!navigation) return "unknown";
+  try {
+    const url = new URL(navigation);
+    if (url.origin !== origin || url.pathname !== page) return "unknown";
+  } catch {
+    return "unknown";
+  }
+  return source(referrer, origin);
+}
+
+export function newView(channel: string) {
+  return { id: crypto.randomUUID(), channel, visible: 0, depth: 0, lastSave: Date.now() };
+}
+
+export function resumeView(view: ReturnType<typeof newView>, now: number) {
+  return now - view.lastSave >= visitSeconds * 1000 ? newView("unknown") : view;
 }

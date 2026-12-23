@@ -38,6 +38,20 @@ set local role authenticated;
 do $$ begin
  if coalesce((public.traffic_report()->>'views')::integer,0)<2 then raise exception 'Report empty'; end if;
 end $$;
+reset role;
+do $$
+declare
+ b uuid := current_setting('test.browser')::uuid;
+ v uuid := gen_random_uuid();
+begin
+ perform public.record_view(b,gen_random_uuid(),v,'/study/math/days-supply','search','large',0,0);
+ perform public.record_practice(b,v,gen_random_uuid(),'math','start');
+ if not exists (select from jsonb_array_elements(public.search_practice_report()) as landing
+    where landing->>'page'='/study/math/days-supply' and (landing->>'starts')::int>0)
+    then raise exception 'Topic practice attribution failed'; end if;
+ perform public.record_view(b,gen_random_uuid(),gen_random_uuid(),'/study/math/mg-to-mcg','unknown','large',0,0);
+ perform public.record_view(b,gen_random_uuid(),gen_random_uuid(),'/study/math/iv-flow-rate','unknown','large',0,0);
+end $$;
 set local role anon;
 select public.forget_browser(current_setting('test.browser')::uuid);
 reset role;
