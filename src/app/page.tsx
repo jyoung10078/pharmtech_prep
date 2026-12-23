@@ -40,9 +40,9 @@ export default function LandingPage() {
       <InteractiveHero>
         <Landscape />
         <div className={styles.intro}>
-          <p>PTCB exam prep</p>
-          <h1>Pharmacy practice,<br />one question at a time.</h1>
-          <p>Learn drug names, work through calculations and practice the decisions you’ll face at the pharmacy counter.</p>
+          <p>Pharmacy technician study tools</p>
+          <h1>Free PTCB exam prep<br />and practice questions</h1>
+          <p>Prepare for the Pharmacy Technician Certification Exam (PTCE) with flashcards, calculations and practice cases. No account required.</p>
           <div className={styles.actions}>
             <Link href="/study" className={styles.primary}>Start studying <span aria-hidden>→</span></Link>
             {sample && <a href="#preview">Try a flashcard ↓</a>}
@@ -72,7 +72,7 @@ export default function LandingPage() {
 
       <section className={styles.close}>
         <h2>What do you want to practice?</h2>
-        <p>All five study modes are open to you. No account needed.</p>
+        <p>New here? Start with pharmacology flashcards to learn drug names or try the SIG decoder to practice reading prescriptions.</p>
         <ModeExplorer />
       </section>
     </main>
