@@ -117,6 +117,23 @@
   .explorer, .explorer svg { transition: background-color .5s, stroke .5s; }
   .explorer ellipse { transition: transform .68s cubic-bezier(.2,.75,.25,1); }
 }
+.direct {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px 24px;
+}
+.direct a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: #37308a;
+}
+.direct a:hover { color: #171717; }
+.previewTitle { margin: 48px auto 16px; font-size: 24px; font-weight: 500; }
 .choices { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
 .choices button { border-radius: 30px; padding: 10px 17px; font-size: 15px; }
 .choices button:hover { background: #e8e8e6; }
@@ -133,7 +150,7 @@
   gap: 6%;
 }
 .explorer svg { width: 100%; max-width: 380px; justify-self: center; }
-.explorer h3 { font-size: clamp(30px,3vw,44px); letter-spacing: -.05em; font-weight: 500; }
+.explorer h4 { font-size: clamp(30px,3vw,44px); letter-spacing: -.05em; font-weight: 500; }
 .explorer p { margin: 8px 0 24px; max-width: 32ch; }
 @media (max-width: 760px) {
   .choices button { padding: 9px 12px; font-size: 14px; }
