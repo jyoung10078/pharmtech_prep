@@ -57,3 +57,51 @@ test("graded results stay separate from recall and ungraded reviews", () => {
   assert.equal(score(rows, "self"), "100% (1/1)");
   assert.equal(result.missed[0].row.item, "b");
 });
+
+import { studyPlan } from "../src/lib/metrics.ts";
+const responses = (mode, correct, n = 3, user_id = "a") =>
+  Array.from({ length: n }, () => ({ ...rows[2], mode, correct, user_id }));
+test("only signed-in users with the exact rollout setting get a preview", () => {
+  for (const setting of [undefined, "", "true", "disabled"])
+    assert.equal(studyPlan(setting, "a", []), null);
+  assert.equal(studyPlan("enabled", "", []), null);
+});
+test("empty, sparse and ungraded history use a neutral starter", () => {
+  const empty = studyPlan("enabled", "a", []);
+  assert.equal(empty.mode, "math");
+  assert.deepEqual(
+    studyPlan("enabled", "a", [
+      ...responses("sig", false, 2),
+      ...responses("sig", null, 8).map((r) => ({ ...r, grading: "review" })),
+    ]),
+    empty,
+  );
+});
+test("select lowest score across latest ten and break ties by sample then topic", () => {
+  const plan = (rows) => studyPlan("enabled", "a", rows);
+  assert.equal(
+    plan([...responses("sig", false), ...responses("math", false)]).mode,
+    "math",
+  );
+  assert.equal(
+    plan([...responses("sig", false, 4), ...responses("math", false)]).mode,
+    "sig",
+  );
+  const strong = plan([
+    ...responses("math", true, 10),
+    ...responses("math", false, 20),
+  ]);
+  assert.match(strong.reason, /80%/);
+  assert.equal(
+    plan([...responses("sig", false), ...responses("math", true)]).mode,
+    "sig",
+  );
+});
+test("recommendations stay isolated between accounts even with mixed rows", () => {
+  const rows = [
+    ...responses("sig", true),
+    ...responses("pharmacology", false, 5, "b"),
+  ];
+  assert.equal(studyPlan("enabled", "a", rows).mode, "sig");
+  assert.equal(studyPlan("enabled", "b", rows).mode, "pharmacology");
+});

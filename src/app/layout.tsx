@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         {configured && (
           <Suspense fallback={null}>
-            <Traffic />
+            <Traffic pilot={process.env.STUDY_PLAN_PILOT === "enabled"} />
           </Suspense>
         )}
       </body>

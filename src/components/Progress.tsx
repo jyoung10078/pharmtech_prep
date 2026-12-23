@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { requireUser } from "@/lib/accounts";
-import { activity, score } from "@/lib/metrics";
+import { activity, score, studyPlan } from "@/lib/metrics";
 import {
   catalog,
   parts,
@@ -9,6 +9,7 @@ import {
   type Recorded,
   type Bookmark,
 } from "@/lib/study";
+import PlanPreview from "./PlanPreview";
 import { GuestImport } from "./PracticeProvider";
 
 function duration(seconds: number) {
@@ -91,32 +92,44 @@ export default async function Progress({
   const metrics = activity(rows, zone);
   const { week, sessions, missed, recalled, streak } = metrics;
   const exam = profile?.exam_date ? metrics.examDays(profile.exam_date) : null;
+  const plan = studyPlan(process.env.STUDY_PLAN_PILOT, user.id, rows);
   const summary = (
-    <div className="rounded-2xl bg-blue-50 p-5 space-y-2">
-      <strong>
-        {streak} day streak · {rows.length} responses
-      </strong>
-      <div>
-        Today · {duration(week[6])}
-        {goal && ` of ${goal}m`}
-      </div>
-      {goal && (
-        <progress
-          aria-label="Daily goal"
-          className="w-full"
-          value={week[6]}
-          max={goal * 60}
+    <>
+      {plan && (
+        <PlanPreview
+          mode={plan.mode}
+          title={catalog[plan.mode].title}
+          reason={plan.reason}
         />
       )}
-      {exam !== null && exam >= 0 && (
-        <div>{exam === 0 ? "Exam today" : exam + " days until your exam"}</div>
-      )}
-      {compact && (
-        <a className="underline" href="/progress">
-          View progress and bookmarks →
-        </a>
-      )}
-    </div>
+      <div className="rounded-2xl bg-blue-50 p-5 space-y-2">
+        <strong>
+          {streak} day streak · {rows.length} responses
+        </strong>
+        <div>
+          Today · {duration(week[6])}
+          {goal && ` of ${goal}m`}
+        </div>
+        {goal && (
+          <progress
+            aria-label="Daily goal"
+            className="w-full"
+            value={week[6]}
+            max={goal * 60}
+          />
+        )}
+        {exam !== null && exam >= 0 && (
+          <div>
+            {exam === 0 ? "Exam today" : exam + " days until your exam"}
+          </div>
+        )}
+        {compact && (
+          <a className="underline" href="/progress">
+            View progress and bookmarks →
+          </a>
+        )}
+      </div>
+    </>
   );
   if (compact)
     return (

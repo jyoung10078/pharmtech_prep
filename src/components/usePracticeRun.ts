@@ -1,7 +1,7 @@
 "use client";
 import { useRef, useEffect, useCallback } from "react";
 import { createRun } from "@/lib/traffic";
-import { track } from "@/lib/traffic-client";
+import { recommendedStart, track } from "@/lib/traffic-client";
 import type { Mode } from "@/lib/study";
 
 export function usePracticeRun(mode: Mode, active = false) {
@@ -12,6 +12,7 @@ export function usePracticeRun(mode: Mode, active = false) {
       track({ action: "practice", id, mode, stage }),
     );
     run.current("start");
+    recommendedStart(mode);
   }, [mode]);
   useEffect(() => {
     if (active && !run.current) start();
