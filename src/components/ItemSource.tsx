@@ -5,7 +5,7 @@ import { isReviewed } from "@/lib/editorial";
 export default function ItemSource({ id }: { id: string }) {
   const source = sources[id];
   return (
-    <details className="basis-full">
+    <details className="basis-full min-w-0 wrap-anywhere">
       <summary className="cursor-pointer">Sources and corrections · {id}</summary>
       {source ? (
         <p>
