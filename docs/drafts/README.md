@@ -17,3 +17,5 @@ Remaining gaps include medication interactions, controlled substance disposal, r
 1. Follow [the editorial checklist](../editorial.md) for every ID in batch.ts. Current records are source leads pending attribution and qualified review. Confirm any updates to labels or laws. Verify each explanation and distractor.
 2. Move approved records to the matching public bank and source registry together. Remove promoted drafts and adjust the batch count assertion. Append federal law entries because their index determines which cells are graded. Preserve existing IDs and part keys.
 3. Keep these drafts out of the mixed test. Use only approved entries with unique question IDs after review. Run the full Node test suite with Node 24 and verify signed-in bookmarks and previous attempts against a test account before release.
+
+Reserve the `mixed-` prefix for adapted questions in #26. Each adaptation requires its own approval. For each draft, confirm the original author with the contributor and record their attribution in the matching evidence entry before seeking independent review. The Git commit identifies the submitter only.

@@ -34,6 +34,7 @@ function validate(banks, records, published) {
   for (const [mode, entries] of Object.entries(banks)) {
     for (const item of entries) {
       required(item, "id");
+      assert.ok(!item.id.startsWith("mixed-"), "Reserved mixed-test ID " + item.id);
       assert.ok(!seen.has(item.id), "Duplicate ID " + item.id);
       seen.add(item.id);
       if (!published || !baseline[mode].includes(item.id)) {
@@ -99,6 +100,7 @@ test("all historical IDs, bookmark targets and graded parts resolve", () => {
 test("bad fixtures cannot pass validation", () => {
   const first = drafts.pharmacology[0];
   const check = items => validate({ pharmacology: items }, evidence, false);
+  assert.throws(() => check([{ ...first, id: "mixed-example" }]), /Reserved mixed-test ID/);
   assert.throws(() => check([first, first]), /Duplicate ID/);
   assert.throws(() => check([{ ...first, indication: " " }]), /Missing indication/);
   const invalid = structuredClone(drafts);
