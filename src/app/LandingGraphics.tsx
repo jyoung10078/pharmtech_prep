@@ -35,11 +35,11 @@ export function InteractiveHero({ children }: { children: ReactNode }) {
 }
 
 const modes = [
-  { slug: "pharmacology", title: "Flashcards", color: "#204eaf", tint: "#dceaff",
+  { slug: "pharmacology", title: "Pharmacology flashcards", color: "#204eaf", tint: "#dceaff",
     description: "Recall brand names, generics, drug classes and indications." },
   { slug: "math", title: "Pharmacy math", color: "#a64114", tint: "#fce3cf",
     description: "Solve a dose calculation and follow each conversion step." },
-  { slug: "sig", title: "Sig decoder", color: "#046450", tint: "#d7eee4",
+  { slug: "sig", title: "SIG code decoder", color: "#046450", tint: "#d7eee4",
     description: "Translate prescription shorthand and spot errors on a label." },
   { slug: "federal-law", title: "Federal law", color: "#5244a0", tint: "#e6e1f9",
     description: "Compare schedules, DEA forms and refill limits side by side." },
@@ -64,6 +64,12 @@ export function ModeExplorer() {
   const mode = modes[active];
   return (
     <>
+      <nav className={styles.direct} aria-label="Go directly to practice">
+        {modes.map(({ slug, title }) => (
+          <Link key={slug} href={`/study/${slug}`}>{title} <span aria-hidden>↗</span></Link>
+        ))}
+      </nav>
+      <h3 className={styles.previewTitle}>Preview a study mode</h3>
       <div className={styles.choices} role="group" aria-label="Preview a study mode">
         {modes.map(({slug, title}, i) => (
           <button key={slug} aria-pressed={active === i} onClick={() => setActive(i)}>
@@ -79,7 +85,7 @@ export function ModeExplorer() {
           ))}
         </svg>
         <div aria-live="polite">
-          <h3>{mode.title}</h3>
+          <h4>{mode.title}</h4>
           <p>{mode.description}</p>
           <Link href={`/study/${mode.slug}`} className={styles.primary}>Start practice →</Link>
         </div>
