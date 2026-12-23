@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import React, { useState, useCallback } from "react";
@@ -30,6 +31,8 @@ export default function FederalLawDrillPage() {
     : [];
   const isComplete = currentIndex >= lawRulePairs.length;
 
+  const run = usePracticeRun("federal-law", !isComplete);
+
   /** All blanked cells for this pair have been submitted. */
   const allChecked =
     blankIndices.length > 0 &&
@@ -44,6 +47,15 @@ export default function FederalLawDrillPage() {
   function handleSubmitCell(key: string, correct: string) {
     const answer = userAnswers[key]?.trim();
     if (!answer || submitted[key]) return;
+    run.answer();
+    if (
+      currentIndex === lawRulePairs.length - 1 &&
+      blankIndices.every(({ rowIndex, side }) => {
+        const cell = rowIndex + "-" + side;
+        return cell === key || submitted[cell];
+      })
+    )
+      run.complete();
     study.record(
       pair.id,
       answer.toLowerCase() === correct.trim().toLowerCase(),
@@ -64,6 +76,7 @@ export default function FederalLawDrillPage() {
   }
 
   function handleRestart() {
+    run.start();
     study.restart();
     setPrior({});
     setCurrentIndex(0);

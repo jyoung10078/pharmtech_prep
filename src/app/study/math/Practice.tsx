@@ -1,5 +1,6 @@
 "use client";
 
+import { usePracticeRun } from "@/components/usePracticeRun";
 import { usePractice } from "@/components/PracticeProvider";
 
 import { useState } from "react";
@@ -25,7 +26,10 @@ export default function MathPage() {
   const [showSolution, setShowSolution] = useState(false);
   const [validationError, setValidationError] = useState<string | null>(null);
 
+  const run = usePracticeRun("math", false);
+
   function handleGenerate() {
+    run.start();
     study.restart();
     const template =
       !problem && study.target >= 0
@@ -45,6 +49,8 @@ export default function MathPage() {
     }
     setValidationError(null);
     if (!problem || submitted) return;
+    run.answer();
+    run.complete();
     study.record(
       problem.id,
       Math.abs(parseFloat(userAnswer) - problem.answer) <= problem.tolerance,

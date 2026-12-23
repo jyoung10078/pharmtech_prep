@@ -4,11 +4,22 @@ import { notFound } from "next/navigation";
 import { requireUser } from "@/lib/accounts";
 import { catalog, validItem, type Bookmark, type Mode } from "@/lib/study";
 
+type SearchRow = {
+  page: string;
+  visits: number;
+  starts: number;
+  answers: number;
+  completions: number;
+  returns: number;
+  eligible: number;
+};
+
 async function Report() {
   const { db } = await requireUser();
   const { data, error } = await db.rpc("usage_report");
   if (error || !data) notFound();
   const { data: traffic } = await db.rpc("traffic_report");
+  const { data: funnel } = await db.rpc("search_practice_report");
   const { usage, activated, returning } = data;
   const stats = [
     ["Accounts", usage.registered],
@@ -28,6 +39,59 @@ async function Report() {
     <main className="shell py-10 space-y-8">
       <h1>Study Buddy usage</h1>
       <TrafficReport data={traffic} />
+      <section className="space-y-3">
+        <h2 className="text-2xl">Search arrivals · last 30 days</h2>
+        <p>
+          Each consenting search visit counts once per milestone. Returns show a
+          new visit within seven days among visits at least seven days old.
+        </p>
+        {!funnel ? (
+          <p>Search reporting unavailable.</p>
+        ) : !funnel.length ? (
+          <p>No search visits yet.</p>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-left">
+              <thead>
+                <tr>
+                  {[
+                    "Landing page",
+                    "Visits",
+                    "Starts",
+                    "First responses",
+                    "Completions",
+                    "7-day returns",
+                  ].map((label) => (
+                    <th key={label} className="p-2">
+                      {label}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {funnel.map((r: SearchRow) => (
+                  <tr key={r.page}>
+                    <th scope="row" className="p-2">
+                      {r.page}
+                    </th>
+                    {[
+                      r.visits,
+                      r.starts,
+                      r.answers,
+                      r.completions,
+                      r.returns + " / " + r.eligible,
+                    ].map((value, i) => (
+                      <td key={i} className="p-2">
+                        {value}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
       <h2 className="text-3xl tracking-tight">Account activity</h2>
       <p>
         Activity counts accounts with recorded responses. Return visits span at
