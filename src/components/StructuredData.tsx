@@ -1,3 +1,4 @@
+import { publicPath } from "@/lib/public-paths";
 import Link from "next/link";
 import { brand, siteOrigin } from "@/lib/site";
 import { serializeJsonLd } from "@/lib/json-ld";
@@ -32,10 +33,10 @@ const labels = {
 
 export function StudyBreadcrumbs({ mode }: { mode?: keyof typeof labels }) {
   const links = [
-    { path: "/", name: "Home" },
-    { path: "/study", name: "Study library" },
+    { path: publicPath("/"), name: "Home" },
+    { path: publicPath("/study"), name: "Study library" },
   ];
-  if (mode) links.push({ path: "/study/" + mode, name: labels[mode] });
+  if (mode) links.push({ path: publicPath("/study/" + mode), name: labels[mode] });
 
   return (
     <nav className="shell py-3 text-sm" aria-label="Breadcrumb">

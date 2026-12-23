@@ -24,6 +24,7 @@ test("rendered schema agrees with visible breadcrumbs and canonical pages", { sk
       continue;
     }
     assert.equal(json["@type"], "BreadcrumbList");
+    assert.equal(json.itemListElement.at(-1).item, canonical.href);
     const nav = html.match(/aria-label="Breadcrumb">(.*?)<\/nav>/)[1];
     const links = [...nav.matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g)];
     assert.deepEqual(links.map(match => match[1]), [...new Set(["/", "/study", path])]);
