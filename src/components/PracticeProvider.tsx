@@ -1,5 +1,7 @@
 "use client";
 
+import ItemSource from "./ItemSource";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -205,6 +207,7 @@ export function usePractice() {
   function controls(id?: string) {
     return (
       <div className="flex flex-wrap items-center gap-3 text-sm text-slate-600 my-4">
+        {id && <ItemSource id={id} />}
         {owner && id && (
           <button
             className="rounded-full border px-4 py-2"
