@@ -1,5 +1,5 @@
 import { pageMetadata } from "@/lib/site";
-import PracticeGate, { type Query } from "@/components/PracticeGate";
+import PracticeGate, { type Query } from "@/components/ModePracticeGate";
 import Practice from "./Practice";
 
 export const metadata = pageMetadata(
