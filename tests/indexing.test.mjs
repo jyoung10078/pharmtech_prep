@@ -18,7 +18,8 @@ test("robots, sitemap and public canonical URLs agree", { skip: !base }, async (
     const { pathname } = new URL(url);
     assert.equal(url, origin + pathname);
     const html = await get(pathname);
-    assert.ok(html.includes(`rel="canonical" href="${url}"`), pathname);
+    const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
+    assert.equal(new URL(canonical).href, url);
   }
   for (const path of ["/", "/study", "/study/math", "/study/pharmacology", "/study/sig", "/study/federal-law", "/study/case-vignette"]) {
     assert.ok(urls.includes(origin + path));
